@@ -6,7 +6,13 @@ Projects Angular &amp; Spring Boot
 
 * npm install -g @angular/cli
 
-* ng new angular-app 
+* ng new angular-app
+
+* ng serve
+
+* ng generate component counter
+
+
 
 ### Docs
 

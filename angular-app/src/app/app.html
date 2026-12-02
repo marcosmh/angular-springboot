@@ -1,42 +1,75 @@
-<h1>Hello, {{ title() }}</h1>
-<h2>{{ subTitle() }}</h2>
-<p>{{ congratulation() }} 🎉</p>
+<button ngClass="btn btn-primary" (click)="setVisible()">
+   {{ visible ? 'Ocultar' : 'Mostrar' }}
+</button>
 
-{{ users }}
+<div *ngIf="visible"; else notEnable>
+  <h1>Hello, {{ title() }}</h1>
+  <h2>{{ subTitle() }}</h2>
+  <p>{{ congratulation() }} 🎉</p>
+</div>
+<br/>
 
-<table border="1">
-  <thead>
-    <tr>
-       <th>ID</th>
-      <th>Name</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let user of users; index as i  ">
-      <td>{{ i }}</td>
-      <td>{{ user }}</td>
-    </tr>
-  </tbody>
-</table>
 
-<br>
-<table border="1">
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-    </tr>
-  </thead>
-  <tbody>
-   @for (user of users; track $index) {
-    <tr>
-      <td>{{ $index }}</td>
-      <td>{{ user }}</td>
-    </tr>
+
+<div *ngIf="visible"; else notEnable>
+  {{ users }}
+  <br/><br/>
+
+  <table id="tabla1" border="1" *ngIf="(users != undefined && users.length > 0) else isEmpty">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; index as i  ">
+        <td>{{ i }}</td>
+        <td>{{ user }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #isEmpty>
+    <div>
+      <h3>No existen datos en el Sistema</h3>
+    </div>
+  </ng-template>
+</div>
+<ng-template #notEnable>
+  <h2>Lo sentimos no esta disponible la página!</h2>
+</ng-template>
+
+<br/>
+
+@if( visible) {
+
+<div>
+  Total: {{ counter }}
+</div>
+<div>
+  @if ( (users != undefined && users.length > 0)) { 
+  <table id="tabla2" border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+      </tr>
+    </thead>
+    <tbody>
+    @for (user of users; track $index) {
+      <tr>
+        <td>{{ $index }}</td>
+        <td>{{ user }}</td>
+      </tr>
+    }
+    </tbody>
+  </table>
+  } @else {
+    <div>
+      <h3>No hay registro en el sistema</h3>
+    </div>
   }
-  </tbody>
-</table>
+</div>
+}
 
-
-
- 
+<app-counter [title]="titleContador()" (counterEmit)="setCounter($event)"  ></app-counter>
