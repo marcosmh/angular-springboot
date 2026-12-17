@@ -12,6 +12,7 @@ Projects Angular &amp; Spring Boot
 
 * ng generate component counter
 
+* ng generate service services/item
 
 
 ### Docs
