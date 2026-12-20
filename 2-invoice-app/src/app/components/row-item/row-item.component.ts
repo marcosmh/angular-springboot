@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Item } from '../../models/item';
 
 @Component({
@@ -9,5 +9,12 @@ import { Item } from '../../models/item';
 export class RowItemComponent {
 
   @Input() item!: Item;
+
+  @Output() removeEventEmitter: EventEmitter<number> = new EventEmitter();
+
+  onRemove(id: number): void {
+    console.log("Remove item: " + id);
+    this.removeEventEmitter.emit(id);
+  }
 
 }
