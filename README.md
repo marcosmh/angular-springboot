@@ -14,6 +14,17 @@ Projects Angular &amp; Spring Boot
 
 * ng generate service services/item
 
+* ng generate component components/invoice-view
+
+* ng generate component components/clientView
+
+* ng generate component components/company-view
+
+* ng generate component components/list-items
+
+* ng generate component components/row-item
+
+
 
 ### Docs
 
